@@ -15,33 +15,42 @@ function UploadImage({ setStudents }) {
     formData.append("image", file);
 
     setLoading(true);
+
     try {
       const response = await axios.post(
         "http://localhost:5000/api/upload",
         formData,
-        { headers: { "Content-Type": "multipart/form-data" } }
+        {
+          headers: {
+            "Content-Type": "multipart/form-data"
+          }
+        }
       );
 
       setStudents(response.data.recognized_students || []);
     } catch (error) {
       console.error(error);
-      alert("Upload failed. Make sure your backend is running.");
+      alert("Upload failed. Make sure backend is running.");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div style={{ marginBottom: "25px", textAlign: "center" }}>
-      <input
-        type="file"
-        accept="image/*"
-        onChange={(e) => setFile(e.target.files[0])}
-        style={{ marginRight: "10px" }}
-      />
-      <button onClick={handleUpload} disabled={loading}>
-        {loading ? "Uploading..." : "Upload Image"}
-      </button>
+    <div className="upload-card">
+      <h2>Upload Class Image</h2>
+
+      <div className="upload-box">
+        <input
+          type="file"
+          accept="image/*"
+          onChange={(e) => setFile(e.target.files[0])}
+        />
+
+        <button onClick={handleUpload} disabled={loading}>
+          {loading ? "Processing Image..." : "Upload Image"}
+        </button>
+      </div>
     </div>
   );
 }

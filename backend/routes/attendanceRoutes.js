@@ -1,16 +1,32 @@
 const express = require("express");
-
 const router = express.Router();
 
-const {
-  uploadImage
-} = require(
-  "../controllers/attendanceController"
+const attendanceController =
+  require("../controllers/attendanceController");
+
+router.post(
+  "/start-session",
+  attendanceController.startSessionController
 );
 
 router.post(
   "/upload",
-  uploadImage
+  attendanceController.uploadImage
+);
+
+router.post(
+  "/end-session",
+  attendanceController.endSessionController
+);
+
+router.get(
+  "/session-status",
+  attendanceController.getSessionStatusController
+);
+
+router.get(
+  "/attendance",
+  attendanceController.getAttendanceController
 );
 
 module.exports = router;

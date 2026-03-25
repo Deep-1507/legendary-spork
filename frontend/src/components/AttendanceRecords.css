@@ -1,0 +1,66 @@
+.attendance-card {
+
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+  margin-top: 20px;
+}
+
+.title {
+
+  margin-bottom: 15px;
+  font-size: 22px;
+}
+
+.primary-btn {
+
+  background: #2563eb;
+  color: white;
+
+  padding: 10px 18px;
+
+  border: none;
+  border-radius: 6px;
+
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.primary-btn:hover {
+
+  background: #1e40af;
+
+}
+
+.attendance-table {
+
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.attendance-table th {
+
+  background: #f3f4f6;
+  padding: 12px;
+}
+
+.attendance-table td {
+
+  padding: 10px;
+  text-align: center;
+}
+
+.attendance-table tr:nth-child(even) {
+
+  background: #fafafa;
+
+}
+
+.no-students {
+
+  color: gray;
+  font-style: italic;
+}
