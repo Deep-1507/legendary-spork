@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./AttendanceRecords.css";
 
-function AttendanceRecords() {
+function AttendanceRecords({ refreshTrigger }) {
 
   const [records, setRecords] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -30,38 +30,30 @@ function AttendanceRecords() {
 
   };
 
-  // Format timestamp nicely
+  // Auto refresh when session ends
 
-  const formatTime = (timestamp) => {
+  useEffect(() => {
 
-    const date = new Date(timestamp);
+    if (refreshTrigger) {
 
-    return date.toLocaleTimeString(
-      [],
-      {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
-      }
-    );
+      fetchAttendance();
 
-  };
+    }
+
+  }, [refreshTrigger]);
 
   return (
 
     <div className="attendance-card">
 
-      <h2 className="title">
-        Attendance Records
-      </h2>
+      <h2>Attendance Records</h2>
 
-      <button
-        className="primary-btn"
-        onClick={fetchAttendance}
-      >
+      <button onClick={fetchAttendance}>
+
         {loading
           ? "Loading..."
           : "Show Attendance Data"}
+
       </button>
 
       <br />
@@ -69,53 +61,56 @@ function AttendanceRecords() {
 
       {records.length === 0 ? (
 
-        <p className="no-students">
-          No attendance records yet
-        </p>
+        <p>No attendance records yet</p>
 
       ) : (
 
         <table className="attendance-table">
 
           <thead>
-
             <tr>
               <th>#</th>
               <th>Name</th>
               <th>Date</th>
               <th>Time</th>
             </tr>
-
           </thead>
 
           <tbody>
 
             {records.map(
-              (record, index) => (
+              (record, index) => {
 
-                <tr key={index}>
+                const time =
+                  new Date(
+                    record.timestamp
+                  ).toLocaleTimeString();
 
-                  <td>
-                    {index + 1}
-                  </td>
+                return (
 
-                  <td>
-                    {record.name}
-                  </td>
+                  <tr key={index}>
 
-                  <td>
-                    {record.date}
-                  </td>
+                    <td>
+                      {index + 1}
+                    </td>
 
-                  <td>
-                    {formatTime(
-                      record.timestamp
-                    )}
-                  </td>
+                    <td>
+                      {record.name}
+                    </td>
 
-                </tr>
+                    <td>
+                      {record.date}
+                    </td>
 
-              )
+                    <td>
+                      {time}
+                    </td>
+
+                  </tr>
+
+                );
+
+              }
             )}
 
           </tbody>

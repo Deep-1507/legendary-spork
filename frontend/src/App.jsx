@@ -1,4 +1,5 @@
 import { useState } from "react";
+
 import UploadImage from "./components/UploadImage";
 import AttendanceList from "./components/AttendanceList";
 import SessionControls from "./components/SessionControls";
@@ -8,10 +9,15 @@ import AttendanceRecords from "./components/AttendanceRecords";
 import "./styles/App.css";
 
 function App() {
+
   const [students, setStudents] = useState([]);
 
+  const [refreshTrigger, setRefreshTrigger] = useState(false);
+
   return (
+
     <div className="app-background">
+
       <div className="container">
 
         <h1 className="title">
@@ -20,6 +26,9 @@ function App() {
 
         <SessionControls
           setStudents={setStudents}
+          setRefreshTrigger={
+            setRefreshTrigger
+          }
         />
 
         <SessionTimer />
@@ -32,11 +41,18 @@ function App() {
           students={students}
         />
 
-        <AttendanceRecords />
+        <AttendanceRecords
+          refreshTrigger={
+            refreshTrigger
+          }
+        />
 
       </div>
+
     </div>
+
   );
+
 }
 
 export default App;
